@@ -17,7 +17,7 @@ import (
 
 var sandboxClustersCreate = cli.Command{
 	Name:    "create",
-	Usage:   "Create a Sandbox Cluster to run sandboxes on. The infrastructure it runs on is\nprovisioned in a project the platform manages.",
+	Usage:   "Create an Agent Cluster to run sandboxes on. The infrastructure it runs on is\nprovisioned in a project the platform manages.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -28,7 +28,7 @@ var sandboxClustersCreate = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "name",
-			Usage:    "Name of the Sandbox Cluster. Unique within its project.",
+			Usage:    "Name of the Agent Cluster. Unique within its project.",
 			Required: true,
 			BodyPath: "name",
 		},
@@ -40,7 +40,7 @@ var sandboxClustersCreate = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "project-id",
-			Usage:    "ID of the project to create the Sandbox Cluster in.",
+			Usage:    "ID of the project to create the Agent Cluster in.",
 			Required: true,
 			BodyPath: "project_id",
 		},
@@ -52,7 +52,7 @@ var sandboxClustersCreate = cli.Command{
 		},
 		&requestflag.Flag[[]string]{
 			Name:     "tag",
-			Usage:    "Tags to attach to the Sandbox Cluster.",
+			Usage:    "Tags to attach to the Agent Cluster.",
 			BodyPath: "tags",
 		},
 	},
@@ -62,7 +62,7 @@ var sandboxClustersCreate = cli.Command{
 
 var sandboxClustersUpdate = cli.Command{
 	Name:    "update",
-	Usage:   "Update a Sandbox Cluster's name and tags",
+	Usage:   "Update an Agent Cluster's name and tags",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -72,12 +72,12 @@ var sandboxClustersUpdate = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "name",
-			Usage:    "Name of the Sandbox Cluster. Unique within its project.",
+			Usage:    "Name of the Agent Cluster. Unique within its project.",
 			BodyPath: "name",
 		},
 		&requestflag.Flag[[]string]{
 			Name:     "tag",
-			Usage:    "Tags to attach to the Sandbox Cluster.",
+			Usage:    "Tags to attach to the Agent Cluster.",
 			BodyPath: "tags",
 		},
 	},
@@ -87,7 +87,7 @@ var sandboxClustersUpdate = cli.Command{
 
 var sandboxClustersList = cli.Command{
 	Name:    "list",
-	Usage:   "List the Sandbox Clusters in a project",
+	Usage:   "List the Agent Clusters in a project",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -109,7 +109,7 @@ var sandboxClustersList = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:      "name",
-			Usage:     "Filter by a case-insensitive substring of the Sandbox Cluster name",
+			Usage:     "Filter by a case-insensitive substring of the Agent Cluster name",
 			QueryPath: "name",
 		},
 		&requestflag.Flag[string]{
@@ -125,7 +125,7 @@ var sandboxClustersList = cli.Command{
 		},
 		&requestflag.Flag[[]string]{
 			Name:      "tag",
-			Usage:     "Filter by tags. Repeat the parameter to require several tags; a Sandbox Cluster must carry all of them.",
+			Usage:     "Filter by tags. Repeat the parameter to require several tags; an Agent Cluster must carry all of them.",
 			QueryPath: "tags",
 		},
 		&requestflag.Flag[int64]{
@@ -139,7 +139,7 @@ var sandboxClustersList = cli.Command{
 
 var sandboxClustersDelete = cli.Command{
 	Name:    "delete",
-	Usage:   "Delete a Sandbox Cluster, with its sandboxes and the infrastructure they run on.",
+	Usage:   "Delete an Agent Cluster, with its sandboxes and the infrastructure they run on.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -154,7 +154,7 @@ var sandboxClustersDelete = cli.Command{
 
 var sandboxClustersGet = cli.Command{
 	Name:    "get",
-	Usage:   "Get a Sandbox Cluster",
+	Usage:   "Get an Agent Cluster",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
