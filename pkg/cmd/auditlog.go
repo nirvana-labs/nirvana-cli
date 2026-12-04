@@ -17,7 +17,7 @@ import (
 
 var auditLogsList = cli.Command{
 	Name:    "list",
-	Usage:   "List Audit Log entries for an organization",
+	Usage:   "List Audit Log entries for an organization. The total count is exact up to\n10,000; a total of 10,001 means more than 10,000 entries match.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{

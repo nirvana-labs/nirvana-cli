@@ -17,7 +17,7 @@ import (
 
 var sandboxClustersCostCreate = cli.Command{
 	Name:    "create",
-	Usage:   "Return a priced cost quote for the proposed Sandbox Cluster.",
+	Usage:   "Return a priced cost quote for the proposed Agent Cluster.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -28,7 +28,7 @@ var sandboxClustersCostCreate = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "name",
-			Usage:    "Name of the Sandbox Cluster. Unique within its project.",
+			Usage:    "Name of the Agent Cluster. Unique within its project.",
 			Required: true,
 			BodyPath: "name",
 		},
@@ -40,7 +40,7 @@ var sandboxClustersCostCreate = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "project-id",
-			Usage:    "ID of the project to create the Sandbox Cluster in.",
+			Usage:    "ID of the project to create the Agent Cluster in.",
 			Required: true,
 			BodyPath: "project_id",
 		},
@@ -52,7 +52,7 @@ var sandboxClustersCostCreate = cli.Command{
 		},
 		&requestflag.Flag[[]string]{
 			Name:     "tag",
-			Usage:    "Tags to attach to the Sandbox Cluster.",
+			Usage:    "Tags to attach to the Agent Cluster.",
 			BodyPath: "tags",
 		},
 	},
