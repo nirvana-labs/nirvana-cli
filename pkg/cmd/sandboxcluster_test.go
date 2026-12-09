@@ -53,6 +53,7 @@ func TestSandboxClustersUpdate(t *testing.T) {
 			"sandbox-clusters", "update",
 			"--sandbox-cluster-id", "sandbox_cluster_id",
 			"--name", "my-sandboxes",
+			"--node-count", "4",
 			"--tag", "production",
 			"--tag", "agents",
 		)
@@ -62,6 +63,7 @@ func TestSandboxClustersUpdate(t *testing.T) {
 		// Test piping YAML data over stdin
 		pipeData := []byte("" +
 			"name: my-sandboxes\n" +
+			"node_count: 4\n" +
 			"tags:\n" +
 			"  - production\n" +
 			"  - agents\n")

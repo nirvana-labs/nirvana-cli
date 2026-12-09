@@ -62,7 +62,7 @@ var sandboxClustersCreate = cli.Command{
 
 var sandboxClustersUpdate = cli.Command{
 	Name:    "update",
-	Usage:   "Update an Agent Cluster's name and tags",
+	Usage:   "Update an Agent Cluster's name and tags, or grow it to more nodes",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -74,6 +74,11 @@ var sandboxClustersUpdate = cli.Command{
 			Name:     "name",
 			Usage:    "Name of the Agent Cluster. Unique within its project.",
 			BodyPath: "name",
+		},
+		&requestflag.Flag[int64]{
+			Name:     "node-count",
+			Usage:    "Number of nodes the sandboxes run on. Can only grow. Sandboxes keep running while the nodes are added.",
+			BodyPath: "node_count",
 		},
 		&requestflag.Flag[[]string]{
 			Name:     "tag",
