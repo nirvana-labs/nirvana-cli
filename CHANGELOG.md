@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.59.3](https://github.com/nirvana-labs/nirvana-cli/compare/v0.59.2...v0.59.3) (2026-12-10)
+
+
+### Chores
+
+* **nirvana-api:** update OpenAPI spec ([95dd37e](https://github.com/nirvana-labs/nirvana-cli/commit/95dd37e8a7dc883d482cbffb0c88f5207f315fba))
+* **nirvana-api:** update OpenAPI spec ([95dd37e](https://github.com/nirvana-labs/nirvana-cli/commit/95dd37e8a7dc883d482cbffb0c88f5207f315fba))
+
 ## [0.59.2](https://github.com/nirvana-labs/nirvana-cli/compare/v0.59.1...v0.59.2) (2026-12-09)
 
 
