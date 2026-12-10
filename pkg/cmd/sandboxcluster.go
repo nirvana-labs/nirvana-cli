@@ -62,13 +62,18 @@ var sandboxClustersCreate = cli.Command{
 
 var sandboxClustersUpdate = cli.Command{
 	Name:    "update",
-	Usage:   "Update an Agent Cluster's name and tags, or grow it to more nodes",
+	Usage:   "Update an Agent Cluster's name and tags, or change its number of nodes",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "sandbox-cluster-id",
 			Required:  true,
 			PathParam: "sandbox_cluster_id",
+		},
+		&requestflag.Flag[int64]{
+			Name:     "drain-timeout",
+			Usage:    "Seconds the sandboxes on the nodes a lower node_count removes keep running before they are deleted. 0 deletes\nthem at once. Only with node_count; ignored unless it lowers the node count. Defaults to 1800.",
+			BodyPath: "drain_timeout",
 		},
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -77,7 +82,7 @@ var sandboxClustersUpdate = cli.Command{
 		},
 		&requestflag.Flag[int64]{
 			Name:     "node-count",
-			Usage:    "Number of nodes the sandboxes run on. Can only grow. Sandboxes keep running while the nodes are added.",
+			Usage:    "Number of nodes the sandboxes run on. Sandboxes keep running while nodes are added. Lowering it removes the nodes\nrunning the fewest sandboxes: no new sandbox starts on them, and the sandboxes on them that still run after\ndrain_timeout are deleted, including those that don't expire.",
 			BodyPath: "node_count",
 		},
 		&requestflag.Flag[[]string]{

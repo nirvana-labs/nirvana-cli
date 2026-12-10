@@ -16,16 +16,16 @@ func TestComputeVMsAvailabilityCreate(t *testing.T) {
 			t,
 			"--api-key", "string",
 			"compute:vms:availability", "create",
-			"--boot-volume", "{size: 100, type: abs, tags: [production, ethereum]}",
+			"--boot-volume", "{size: 100, type: abs, source_snapshot_id: 123e4567-e89b-12d3-a456-426614174000, tags: [production, ethereum]}",
 			"--instance-type", "n1-standard-8",
 			"--name", "my-vm",
-			"--os-image-name", "ubuntu-noble-2026-05-18",
 			"--project-id", "123e4567-e89b-12d3-a456-426614174000",
 			"--public-ip-enabled=true",
 			"--region", "us-sva-2",
 			"--ssh-key", "{public_key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDBIASkmwNiLcdlW6927Zjt1Hf7Kw/PpEZ4Zm+wU9wn2}",
 			"--subnet-id", "123e4567-e89b-12d3-a456-426614174000",
 			"--data-volume", "{name: my-data-volume, size: 100, type: abs, tags: [production, ethereum]}",
+			"--os-image-name", "ubuntu-noble-2026-05-18",
 			"--tag", "production",
 			"--tag", "ethereum",
 		)
@@ -42,10 +42,10 @@ func TestComputeVMsAvailabilityCreate(t *testing.T) {
 			"compute:vms:availability", "create",
 			"--boot-volume.size", "100",
 			"--boot-volume.type", "abs",
+			"--boot-volume.source-snapshot-id", "123e4567-e89b-12d3-a456-426614174000",
 			"--boot-volume.tags", "[production, ethereum]",
 			"--instance-type", "n1-standard-8",
 			"--name", "my-vm",
-			"--os-image-name", "ubuntu-noble-2026-05-18",
 			"--project-id", "123e4567-e89b-12d3-a456-426614174000",
 			"--public-ip-enabled=true",
 			"--region", "us-sva-2",
@@ -55,6 +55,7 @@ func TestComputeVMsAvailabilityCreate(t *testing.T) {
 			"--data-volume.size", "100",
 			"--data-volume.type", "abs",
 			"--data-volume.tags", "[production, ethereum]",
+			"--os-image-name", "ubuntu-noble-2026-05-18",
 			"--tag", "production",
 			"--tag", "ethereum",
 		)
@@ -66,12 +67,12 @@ func TestComputeVMsAvailabilityCreate(t *testing.T) {
 			"boot_volume:\n" +
 			"  size: 100\n" +
 			"  type: abs\n" +
+			"  source_snapshot_id: 123e4567-e89b-12d3-a456-426614174000\n" +
 			"  tags:\n" +
 			"    - production\n" +
 			"    - ethereum\n" +
 			"instance_type: n1-standard-8\n" +
 			"name: my-vm\n" +
-			"os_image_name: ubuntu-noble-2026-05-18\n" +
 			"project_id: 123e4567-e89b-12d3-a456-426614174000\n" +
 			"public_ip_enabled: true\n" +
 			"region: us-sva-2\n" +
@@ -87,6 +88,7 @@ func TestComputeVMsAvailabilityCreate(t *testing.T) {
 			"    tags:\n" +
 			"      - production\n" +
 			"      - ethereum\n" +
+			"os_image_name: ubuntu-noble-2026-05-18\n" +
 			"tags:\n" +
 			"  - production\n" +
 			"  - ethereum\n")

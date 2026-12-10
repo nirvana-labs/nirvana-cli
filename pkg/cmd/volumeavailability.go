@@ -48,6 +48,11 @@ var computeVolumesAvailabilityCreate = cli.Command{
 			Required: true,
 			BodyPath: "type",
 		},
+		&requestflag.Flag[string]{
+			Name:     "source-snapshot-id",
+			Usage:    "ID of a ready snapshot in the same region. Omit vm_id when restoring a snapshot.\nThe requested size must be at least the snapshot's size.",
+			BodyPath: "source_snapshot_id",
+		},
 		&requestflag.Flag[[]string]{
 			Name:     "tag",
 			Usage:    "Tags to attach to the Volume.",

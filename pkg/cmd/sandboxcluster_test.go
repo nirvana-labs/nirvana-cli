@@ -52,6 +52,7 @@ func TestSandboxClustersUpdate(t *testing.T) {
 			"--api-key", "string",
 			"sandbox-clusters", "update",
 			"--sandbox-cluster-id", "sandbox_cluster_id",
+			"--drain-timeout", "1800",
 			"--name", "my-sandboxes",
 			"--node-count", "4",
 			"--tag", "production",
@@ -62,6 +63,7 @@ func TestSandboxClustersUpdate(t *testing.T) {
 	t.Run("piping data", func(t *testing.T) {
 		// Test piping YAML data over stdin
 		pipeData := []byte("" +
+			"drain_timeout: 1800\n" +
 			"name: my-sandboxes\n" +
 			"node_count: 4\n" +
 			"tags:\n" +
