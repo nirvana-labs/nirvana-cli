@@ -50,6 +50,11 @@ var computeVolumesCreate = cli.Command{
 			Required: true,
 			BodyPath: "type",
 		},
+		&requestflag.Flag[string]{
+			Name:     "source-snapshot-id",
+			Usage:    "ID of a ready snapshot in the same region. Omit vm_id when restoring a snapshot.\nThe requested size must be at least the snapshot's size.",
+			BodyPath: "source_snapshot_id",
+		},
 		&requestflag.Flag[[]string]{
 			Name:     "tag",
 			Usage:    "Tags to attach to the Volume.",
@@ -174,7 +179,7 @@ var computeVolumesList = cli.Command{
 
 var computeVolumesDelete = cli.Command{
 	Name:    "delete",
-	Usage:   "Delete a Volume. Boot or data volumes can be deleted.",
+	Usage:   "Delete a boot or data volume. Its snapshots are deleted before the volume.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{

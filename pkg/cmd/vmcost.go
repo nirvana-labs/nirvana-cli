@@ -39,12 +39,6 @@ var computeVMsCostCreate = requestflag.WithInnerFlags(cli.Command{
 			BodyPath: "name",
 		},
 		&requestflag.Flag[string]{
-			Name:     "os-image-name",
-			Usage:    "Name of the OS Image to use for the VM.",
-			Required: true,
-			BodyPath: "os_image_name",
-		},
-		&requestflag.Flag[string]{
 			Name:     "project-id",
 			Usage:    "Project ID to create the VM in.",
 			Required: true,
@@ -79,6 +73,11 @@ var computeVMsCostCreate = requestflag.WithInnerFlags(cli.Command{
 			Usage:    "Data volumes for the VM.",
 			BodyPath: "data_volumes",
 		},
+		&requestflag.Flag[string]{
+			Name:     "os-image-name",
+			Usage:    "Name of the OS Image to use for the VM. Required unless boot_volume.source_snapshot_id is set.",
+			BodyPath: "os_image_name",
+		},
 		&requestflag.Flag[[]string]{
 			Name:     "tag",
 			Usage:    "Tags to attach to the VM.",
@@ -98,6 +97,11 @@ var computeVMsCostCreate = requestflag.WithInnerFlags(cli.Command{
 			Name:       "boot-volume.type",
 			Usage:      "Type of the Volume.",
 			InnerField: "type",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "boot-volume.source-snapshot-id",
+			Usage:      "ID of a ready snapshot in the VM's region to restore the boot volume from, instead of\nthe OS image. Omit os_image_name when it is set. The size must be at least the\nsnapshot's size.",
+			InnerField: "source_snapshot_id",
 		},
 		&requestflag.InnerFlag[[]string]{
 			Name:       "boot-volume.tags",

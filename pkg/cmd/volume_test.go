@@ -20,6 +20,7 @@ func TestComputeVolumesCreate(t *testing.T) {
 			"--region", "us-sva-2",
 			"--size", "100",
 			"--type", "abs",
+			"--source-snapshot-id", "123e4567-e89b-12d3-a456-426614174000",
 			"--tag", "production",
 			"--tag", "ethereum",
 			"--vm-id", "123e4567-e89b-12d3-a456-426614174000",
@@ -34,6 +35,7 @@ func TestComputeVolumesCreate(t *testing.T) {
 			"region: us-sva-2\n" +
 			"size: 100\n" +
 			"type: abs\n" +
+			"source_snapshot_id: 123e4567-e89b-12d3-a456-426614174000\n" +
 			"tags:\n" +
 			"  - production\n" +
 			"  - ethereum\n" +
