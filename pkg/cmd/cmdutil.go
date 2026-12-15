@@ -149,7 +149,9 @@ func streamToPagerWithPipe(label string, generateOutput func(w *os.File) error) 
 	}
 
 	if _, err := exec.LookPath(pagerProgram); err != nil {
-		return err
+		// No pager on this system: Windows does not ship `less`, and neither do
+		// many minimal container images. Print to the terminal instead of failing.
+		return streamToStdout(generateOutput)
 	}
 
 	cmd := exec.Command(pagerProgram)
