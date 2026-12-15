@@ -26,6 +26,28 @@ func TestStreamOutput(t *testing.T) {
 	}
 }
 
+func TestStreamToPagerWithPipeWithoutPager(t *testing.T) {
+	t.Setenv("PAGER", "nirvana-test-pager-that-does-not-exist")
+
+	r, w, err := os.Pipe()
+	require.NoError(t, err)
+	stdout := os.Stdout
+	os.Stdout = w
+	t.Cleanup(func() { os.Stdout = stdout })
+
+	err = streamToPagerWithPipe("no pager test", func(out *os.File) error {
+		_, writeErr := out.WriteString("Hello world\n")
+		return writeErr
+	})
+	os.Stdout = stdout
+	require.NoError(t, w.Close())
+	require.NoError(t, err)
+
+	printed, err := io.ReadAll(r)
+	require.NoError(t, err)
+	assert.Equal(t, "Hello world\n", string(printed))
+}
+
 func TestWriteBinaryResponse(t *testing.T) {
 	t.Run("write to explicit file", func(t *testing.T) {
 		tmpDir := t.TempDir()
